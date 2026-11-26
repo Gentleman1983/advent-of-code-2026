@@ -1,4 +1,4 @@
-package de.havox_design.aoc2025.day01
+package de.havox_design.aoc2026.day01
 
 import de.havox_design.aoc.utils.kotlin.helpers.tests.shouldBe
 import org.junit.jupiter.params.ParameterizedTest
@@ -11,24 +11,24 @@ class SecretEntranceTest {
     @ParameterizedTest
     @MethodSource("getDataForTestProcessPart1")
     fun testProcessPart1(filename: String, expectedResult: Int) =
-        SecretEntrance(filename).processPart1().shouldBe(expectedResult)
+        Day01(filename).processPart1().shouldBe(expectedResult)
 
     @ParameterizedTest
     @MethodSource("getDataForTestProcessPart2")
     fun testProcessPart2(filename: String, expectedResult: Int) =
-        SecretEntrance(filename).processPart2().shouldBe(expectedResult)
+        Day01(filename).processPart2().shouldBe(expectedResult)
 
     companion object {
         @JvmStatic
         private fun getDataForTestProcessPart1(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2025/day01/day01sample.txt", 3)
+                Arguments.of("de/havox_design/aoc2025/day01/day01sample.txt", 0)
             )
 
         @JvmStatic
         private fun getDataForTestProcessPart2(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2025/day01/day01sample.txt", 6)
+                Arguments.of("de/havox_design/aoc2025/day01/day01sample.txt", 0)
             )
     }
 }

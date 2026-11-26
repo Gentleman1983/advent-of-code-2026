@@ -1,9 +1,9 @@
 plugins {
     application
-    alias(aoc2025Libs.plugins.kotlin.jvm)
+    alias(aoc2026Libs.plugins.kotlin.jvm)
 }
 
-val year = "2025"
+val year = "2026"
 
 dependencies {
     api(project(":aoc${year}:aoc${year}-kotlin"))

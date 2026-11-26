@@ -1,21 +1,10 @@
-package de.havox_design.aoc2025
+package de.havox_design.aoc2026
 
 import de.havox_design.aoc.utils.kotlin.helpers.AocMainClassHelper
-import de.havox_design.aoc2025.day01.SecretEntrance
-import de.havox_design.aoc2025.day02.GiftShop
-import de.havox_design.aoc2025.day03.Lobby
-import de.havox_design.aoc2025.day04.PrintingDepartment
-import de.havox_design.aoc2025.day05.Cafeteria
-import de.havox_design.aoc2025.day06.TrashCompactor
-import de.havox_design.aoc2025.day07.Laboratories
-import de.havox_design.aoc2025.day08.Playground
-import de.havox_design.aoc2025.day09.MovieTheater
-import de.havox_design.aoc2025.day10.Factory
-import de.havox_design.aoc2025.day11.Reactor
-import de.havox_design.aoc2025.day12.ChristmasTreeFarm
+
 
 class MainClass : AocMainClassHelper {
-    override fun getYear(): Int = 2025
+    override fun getYear(): Int = 2026
 
     override fun processYear(args: Array<String>) {
         val daysSelected = args
@@ -24,8 +13,8 @@ class MainClass : AocMainClassHelper {
         var day = 1
         day(
             getDayString(day),
-            SecretEntrance(getFileName(day))::processPart1,
-            SecretEntrance(getFileName(day))::processPart2,
+            Day01(getFileName(day))::processPart1,
+            Day01(getFileName(day))::processPart2,
             daysSelected,
             args
         )
@@ -33,8 +22,8 @@ class MainClass : AocMainClassHelper {
         day = 2
         day(
             getDayString(day),
-            GiftShop(getFileName(day))::processPart1,
-            GiftShop(getFileName(day))::processPart2,
+            Day02(getFileName(day))::processPart1,
+            Day02(getFileName(day))::processPart2,
             daysSelected,
             args
         )
@@ -42,8 +31,8 @@ class MainClass : AocMainClassHelper {
         day = 3
         day(
             getDayString(day),
-            Lobby(getFileName(day))::processPart1,
-            Lobby(getFileName(day))::processPart2,
+            Day03(getFileName(day))::processPart1,
+            Day03(getFileName(day))::processPart2,
             daysSelected,
             args
         )
@@ -51,8 +40,8 @@ class MainClass : AocMainClassHelper {
         day = 4
         day(
             getDayString(day),
-            PrintingDepartment(getFileName(day))::processPart1,
-            PrintingDepartment(getFileName(day))::processPart2,
+            Day04(getFileName(day))::processPart1,
+            Day04(getFileName(day))::processPart2,
             daysSelected,
             args
         )
@@ -60,8 +49,8 @@ class MainClass : AocMainClassHelper {
         day = 5
         day(
             getDayString(day),
-            Cafeteria(getFileName(day))::processPart1,
-            Cafeteria(getFileName(day))::processPart2,
+            Day05(getFileName(day))::processPart1,
+            Day05(getFileName(day))::processPart2,
             daysSelected,
             args
         )
@@ -69,8 +58,8 @@ class MainClass : AocMainClassHelper {
         day = 6
         day(
             getDayString(day),
-            TrashCompactor(getFileName(day))::processPart1,
-            TrashCompactor(getFileName(day))::processPart2,
+            Day06(getFileName(day))::processPart1,
+            Day06(getFileName(day))::processPart2,
             daysSelected,
             args
         )
@@ -78,8 +67,8 @@ class MainClass : AocMainClassHelper {
         day = 7
         day(
             getDayString(day),
-            Laboratories(getFileName(day))::processPart1,
-            Laboratories(getFileName(day))::processPart2,
+            Day07(getFileName(day))::processPart1,
+            Day07(getFileName(day))::processPart2,
             daysSelected,
             args
         )
@@ -87,8 +76,8 @@ class MainClass : AocMainClassHelper {
         day = 8
         day(
             getDayString(day),
-            Playground(getFileName(day))::processPart1,
-            Playground(getFileName(day))::processPart2,
+            Day08(getFileName(day))::processPart1,
+            Day08(getFileName(day))::processPart2,
             daysSelected,
             args
         )
@@ -96,8 +85,8 @@ class MainClass : AocMainClassHelper {
         day = 9
         day(
             getDayString(day),
-            MovieTheater(getFileName(day))::processPart1,
-            MovieTheater(getFileName(day))::processPart2,
+            Day09(getFileName(day))::processPart1,
+            Day09(getFileName(day))::processPart2,
             daysSelected,
             args
         )
@@ -105,8 +94,8 @@ class MainClass : AocMainClassHelper {
         day = 10
         day(
             getDayString(day),
-            Factory(getFileName(day))::processPart1,
-            Factory(getFileName(day))::processPart2,
+            Day10(getFileName(day))::processPart1,
+            Day10(getFileName(day))::processPart2,
             daysSelected,
             args
         )
@@ -114,8 +103,8 @@ class MainClass : AocMainClassHelper {
         day = 11
         day(
             getDayString(day),
-            Reactor(getFileName(day))::processPart1,
-            Reactor(getFileName(day))::processPart2,
+            Day11(getFileName(day))::processPart1,
+            Day11(getFileName(day))::processPart2,
             daysSelected,
             args
         )
@@ -123,8 +112,125 @@ class MainClass : AocMainClassHelper {
         day = 12
         day(
             getDayString(day),
-            ChristmasTreeFarm(getFileName(day))::processPart1,
-            ChristmasTreeFarm(getFileName(day))::processPart2,
+            Day12(getFileName(day))::processPart1,
+            Day12(getFileName(day))::processPart2,
+            daysSelected,
+            args
+        )
+
+        day = 13
+        day(
+            getDayString(day),
+            Day13(getFileName(day))::processPart1,
+            Day13(getFileName(day))::processPart2,
+            daysSelected,
+            args
+        )
+
+        day = 14
+        day(
+            getDayString(day),
+            Day14(getFileName(day))::processPart1,
+            Day14(getFileName(day))::processPart2,
+            daysSelected,
+            args
+        )
+
+        day = 15
+        day(
+            getDayString(day),
+            Day15(getFileName(day))::processPart1,
+            Day15(getFileName(day))::processPart2,
+            daysSelected,
+            args
+        )
+
+        day = 16
+        day(
+            getDayString(day),
+            Day16(getFileName(day))::processPart1,
+            Day16(getFileName(day))::processPart2,
+            daysSelected,
+            args
+        )
+
+        day = 17
+        day(
+            getDayString(day),
+            Day17(getFileName(day))::processPart1,
+            Day17(getFileName(day))::processPart2,
+            daysSelected,
+            args
+        )
+
+        day = 18
+        day(
+            getDayString(day),
+            Day18(getFileName(day))::processPart1,
+            Day18(getFileName(day))::processPart2,
+            daysSelected,
+            args
+        )
+
+        day = 19
+        day(
+            getDayString(day),
+            Day19(getFileName(day))::processPart1,
+            Day19(getFileName(day))::processPart2,
+            daysSelected,
+            args
+        )
+
+        day = 20
+        day(
+            getDayString(day),
+            Day20(getFileName(day))::processPart1,
+            Day20(getFileName(day))::processPart2,
+            daysSelected,
+            args
+        )
+
+        day = 21
+        day(
+            getDayString(day),
+            Day21(getFileName(day))::processPart1,
+            Day21(getFileName(day))::processPart2,
+            daysSelected,
+            args
+        )
+
+        day = 22
+        day(
+            getDayString(day),
+            Day22(getFileName(day))::processPart1,
+            Day22(getFileName(day))::processPart2,
+            daysSelected,
+            args
+        )
+
+        day = 23
+        day(
+            getDayString(day),
+            Day23(getFileName(day))::processPart1,
+            Day23(getFileName(day))::processPart2,
+            daysSelected,
+            args
+        )
+
+        day = 24
+        day(
+            getDayString(day),
+            Day24(getFileName(day))::processPart1,
+            Day24(getFileName(day))::processPart2,
+            daysSelected,
+            args
+        )
+
+        day = 25
+        day(
+            getDayString(day),
+            Day25(getFileName(day))::processPart1,
+            Day25(getFileName(day))::processPart2,
             daysSelected,
             args
         )
