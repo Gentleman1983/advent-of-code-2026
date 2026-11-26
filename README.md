@@ -9,11 +9,11 @@ For more information see https://adventofcode.com [2026](https://adventofcode.co
 All projects are built using build management system
 [Gradle](https://gradle.org/) and [GitHub Actions](https://docs.github.com/actions).
 
-[![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=de.havox_design.aoc%3Aadvent_of_code2025&metric=alert_status "The current SonarQube analysis status")
-![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=de.havox_design.aoc%3Aadvent_of_code2025&metric=coverage "The current coverage")
-![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=de.havox_design.aoc%3Aadvent_of_code2025&metric=bugs "The current number of SonarQube bugs")
-![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=de.havox_design.aoc%3Aadvent_of_code2025&metric=vulnerabilities "The current number of SonarQube vulnerabilities")
-![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=de.havox_design.aoc%3Aadvent_of_code2025&metric=code_smells "The current number of SonarQube code smells")](https://sonarcloud.io/dashboard?id=de.havox_design.aoc:advent_of_code2025)
+[![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=de.havox_design.aoc%3Aadvent_of_code2026&metric=alert_status "The current SonarQube analysis status")
+![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=de.havox_design.aoc%3Aadvent_of_code2026&metric=coverage "The current coverage")
+![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=de.havox_design.aoc%3Aadvent_of_code2026&metric=bugs "The current number of SonarQube bugs")
+![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=de.havox_design.aoc%3Aadvent_of_code2026&metric=vulnerabilities "The current number of SonarQube vulnerabilities")
+![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=de.havox_design.aoc%3Aadvent_of_code2026&metric=code_smells "The current number of SonarQube code smells")](https://sonarcloud.io/dashboard?id=de.havox_design.aoc:advent_of_code2025)
 
 To run all solutions, simply run `./gradlew run`. If you want to run the solution for day 5, simply run
 `./gradlew aoc2026:run day05`.
