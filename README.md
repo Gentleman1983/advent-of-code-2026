@@ -13,7 +13,7 @@ All projects are built using build management system
 ![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=de.havox_design.aoc%3Aadvent_of_code2026&metric=coverage "The current coverage")
 ![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=de.havox_design.aoc%3Aadvent_of_code2026&metric=bugs "The current number of SonarQube bugs")
 ![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=de.havox_design.aoc%3Aadvent_of_code2026&metric=vulnerabilities "The current number of SonarQube vulnerabilities")
-![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=de.havox_design.aoc%3Aadvent_of_code2026&metric=code_smells "The current number of SonarQube code smells")](https://sonarcloud.io/dashboard?id=de.havox_design.aoc:advent_of_code2025)
+![SonarQube](https://sonarcloud.io/api/project_badges/measure?project=de.havox_design.aoc%3Aadvent_of_code2026&metric=code_smells "The current number of SonarQube code smells")](https://sonarcloud.io/dashboard?id=de.havox_design.aoc:advent_of_code2026)
 
 To run all solutions, simply run `./gradlew run`. If you want to run the solution for day 5, simply run
 `./gradlew aoc2026:run day05`.
