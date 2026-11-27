@@ -1,6 +1,7 @@
 package de.havox_design.aoc2026
 
 import de.havox_design.aoc.utils.kotlin.helpers.AocMainClassHelper
+import de.havox_design.aoc2026.day01.Day01
 
 
 class MainClass : AocMainClassHelper {
