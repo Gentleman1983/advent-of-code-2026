@@ -5,8 +5,8 @@ import org.sonarqube.gradle.SonarTask
 plugins {
     id("jacoco-report-aggregation")
     id("java-library")
-    alias(aoc2025Libs.plugins.kotlin.jvm) apply false
-    alias(aoc2025Libs.plugins.sonarqube.plugin)
+    alias(aoc2026Libs.plugins.kotlin.jvm) apply false
+    alias(aoc2026Libs.plugins.sonarqube.plugin)
 }
 
 dependencies {
@@ -18,7 +18,7 @@ dependencies {
 configure<SonarExtension> {
     properties {
         property("sonar.host.url", "https://sonarcloud.io")
-        property("sonar.projectKey", "de.havox_design.aoc:advent_of_code2025")
+        property("sonar.projectKey", "de.havox_design.aoc:advent_of_code2026")
         property("sonar.organization", "havox")
         property("sonar.sourceEncoding", "UTF-8")
     }
@@ -57,12 +57,12 @@ rootProject.allprojects.forEach { currentProject ->
     }
 
     currentProject.dependencies {
-        testImplementation(aoc2025Libs.hamcrest)
-        testImplementation(aoc2025Libs.junit.jupiter)
+        testImplementation(aoc2026Libs.hamcrest)
+        testImplementation(aoc2026Libs.junit.jupiter)
     }
 
     currentProject.jacoco {
-        toolVersion = "0.8.14"
+        toolVersion = "0.8.16"
     }
 
     val jacocoTestReportTask = currentProject.tasks.named<JacocoReport>("jacocoTestReport") {
