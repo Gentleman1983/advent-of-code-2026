@@ -2,6 +2,30 @@ package de.havox_design.aoc2026
 
 import de.havox_design.aoc.utils.kotlin.helpers.AocMainClassHelper
 import de.havox_design.aoc2026.day01.Day01
+import de.havox_design.aoc2026.day02.Day02
+import de.havox_design.aoc2026.day03.Day03
+import de.havox_design.aoc2026.day04.Day04
+import de.havox_design.aoc2026.day05.Day05
+import de.havox_design.aoc2026.day06.Day06
+import de.havox_design.aoc2026.day07.Day07
+import de.havox_design.aoc2026.day08.Day08
+import de.havox_design.aoc2026.day09.Day09
+import de.havox_design.aoc2026.day10.Day10
+import de.havox_design.aoc2026.day11.Day11
+import de.havox_design.aoc2026.day12.Day12
+import de.havox_design.aoc2026.day13.Day13
+import de.havox_design.aoc2026.day14.Day14
+import de.havox_design.aoc2026.day15.Day15
+import de.havox_design.aoc2026.day16.Day16
+import de.havox_design.aoc2026.day17.Day17
+import de.havox_design.aoc2026.day18.Day18
+import de.havox_design.aoc2026.day19.Day19
+import de.havox_design.aoc2026.day20.Day20
+import de.havox_design.aoc2026.day21.Day21
+import de.havox_design.aoc2026.day22.Day22
+import de.havox_design.aoc2026.day23.Day23
+import de.havox_design.aoc2026.day24.Day24
+import de.havox_design.aoc2026.day25.Day25
 
 
 class MainClass : AocMainClassHelper {

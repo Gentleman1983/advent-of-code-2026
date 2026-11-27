@@ -6,7 +6,7 @@ import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.MethodSource
 import java.util.stream.Stream
 
-class SecretEntranceTest {
+class Day01Test {
 
     @ParameterizedTest
     @MethodSource("getDataForTestProcessPart1")
@@ -22,13 +22,13 @@ class SecretEntranceTest {
         @JvmStatic
         private fun getDataForTestProcessPart1(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2025/day01/day01sample.txt", 0)
+                Arguments.of("de/havox_design/aoc2026/day01/day01sample.txt", 0)
             )
 
         @JvmStatic
         private fun getDataForTestProcessPart2(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2025/day01/day01sample.txt", 0)
+                Arguments.of("de/havox_design/aoc2026/day01/day01sample.txt", 0)
             )
     }
 }
