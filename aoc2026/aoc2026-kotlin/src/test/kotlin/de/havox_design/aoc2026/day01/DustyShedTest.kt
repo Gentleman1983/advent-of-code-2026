@@ -10,7 +10,7 @@ class DustyShedTest {
 
     @ParameterizedTest
     @MethodSource("getDataForTestProcessPart1")
-    fun testProcessPart1(filename: String, expectedResult: Int) =
+    fun testProcessPart1(filename: String, expectedResult: Long) =
         DustyShed(filename).processPart1().shouldBe(expectedResult)
 
     @ParameterizedTest
@@ -22,7 +22,7 @@ class DustyShedTest {
         @JvmStatic
         private fun getDataForTestProcessPart1(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2026/day01/day01sample.txt", 186276)
+                Arguments.of("de/havox_design/aoc2026/day01/day01sample.txt", 186276L)
             )
 
         @JvmStatic
