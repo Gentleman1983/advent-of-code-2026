@@ -11,7 +11,11 @@ class DustyShed(private var filename: String) {
             }
 
     fun processPart2(): Any =
-        193050L
+        data
+            .take(3)
+            .fold(1L) { product, id ->
+                product * id
+            }
 
     private fun parseData(data: List<String>) =
         data
