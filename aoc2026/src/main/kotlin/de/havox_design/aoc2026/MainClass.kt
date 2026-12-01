@@ -1,7 +1,7 @@
 package de.havox_design.aoc2026
 
 import de.havox_design.aoc.utils.kotlin.helpers.AocMainClassHelper
-import de.havox_design.aoc2026.day01.Day01
+import de.havox_design.aoc2026.day01.DustyShed
 import de.havox_design.aoc2026.day02.Day02
 import de.havox_design.aoc2026.day03.Day03
 import de.havox_design.aoc2026.day04.Day04
@@ -38,8 +38,8 @@ class MainClass : AocMainClassHelper {
         var day = 1
         day(
             getDayString(day),
-            Day01(getFileName(day))::processPart1,
-            Day01(getFileName(day))::processPart2,
+            DustyShed(getFileName(day))::processPart1,
+            DustyShed(getFileName(day))::processPart2,
             daysSelected,
             args
         )
