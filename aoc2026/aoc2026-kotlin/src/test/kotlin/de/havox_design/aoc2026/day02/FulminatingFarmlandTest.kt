@@ -11,24 +11,27 @@ class FulminatingFarmlandTest {
     @ParameterizedTest
     @MethodSource("getDataForTestProcessPart1")
     fun testProcessPart1(filename: String, expectedResult: Int) =
-        Day02(filename).processPart1().shouldBe(expectedResult)
+        FulminatingFarmland(filename).processPart1().shouldBe(expectedResult)
 
     @ParameterizedTest
     @MethodSource("getDataForTestProcessPart2")
     fun testProcessPart2(filename: String, expectedResult: Int) =
-        Day02(filename).processPart2().shouldBe(expectedResult)
+        FulminatingFarmland(filename).processPart2().shouldBe(expectedResult)
 
     companion object {
         @JvmStatic
         private fun getDataForTestProcessPart1(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2026/day02/day02sample.txt", 0)
+                Arguments.of("de/havox_design/aoc2026/day02/day02sample1.txt", 16),
+                Arguments.of("de/havox_design/aoc2026/day02/day02sample2.txt", 11),
+                Arguments.of("de/havox_design/aoc2026/day02/day02sample3.txt", 30),
+                Arguments.of("de/havox_design/aoc2026/day02/day02sample4.txt", 35)
             )
 
         @JvmStatic
         private fun getDataForTestProcessPart2(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2026/day02/day02sample.txt", 0)
+                Arguments.of("de/havox_design/aoc2026/day02/day02sample1.txt", 0)
             )
     }
 }
