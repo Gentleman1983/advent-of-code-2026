@@ -1,6 +1,6 @@
 package de.havox_design.aoc2026.day02
 
-class Day02(private var filename: String) {
+class FulminatingFarmland(private var filename: String) {
     private val data = getResourceAsText(filename)
 
     fun processPart1(): Any =
