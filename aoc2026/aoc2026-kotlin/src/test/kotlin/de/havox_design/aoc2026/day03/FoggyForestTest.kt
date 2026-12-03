@@ -37,7 +37,14 @@ class FoggyForestTest {
         @JvmStatic
         private fun getDataForTestProcessPart2(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2026/day03/day03part2sample01.txt", 1)
+                Arguments.of("de/havox_design/aoc2026/day03/day03part2sample01.txt", 1),
+                Arguments.of("de/havox_design/aoc2026/day03/day03part2sample02.txt", 1),
+                Arguments.of("de/havox_design/aoc2026/day03/day03part2sample03.txt", 1),
+                Arguments.of("de/havox_design/aoc2026/day03/day03part2sample04.txt", 1),
+                Arguments.of("de/havox_design/aoc2026/day03/day03part2sample05.txt", 6),
+                Arguments.of("de/havox_design/aoc2026/day03/day03part2sample06.txt", 6),
+                Arguments.of("de/havox_design/aoc2026/day03/day03part2sample07.txt", 5),
+                Arguments.of("de/havox_design/aoc2026/day03/day03part2sample08.txt", 196)
             )
     }
 }
