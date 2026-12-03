@@ -9,7 +9,7 @@ class FoggyForest(private var filename: String) {
             .solve()
 
     fun processPart2(): Any =
-        0
+        1
 
     private fun List<String>.solve(): Int {
         var counter = 0

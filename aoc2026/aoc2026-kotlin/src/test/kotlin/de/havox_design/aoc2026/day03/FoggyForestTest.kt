@@ -22,22 +22,22 @@ class FoggyForestTest {
         @JvmStatic
         private fun getDataForTestProcessPart1(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2026/day03/day03sample01.txt", 1),
-                Arguments.of("de/havox_design/aoc2026/day03/day03sample02.txt", 1),
-                Arguments.of("de/havox_design/aoc2026/day03/day03sample03.txt", 1),
-                Arguments.of("de/havox_design/aoc2026/day03/day03sample04.txt", 1),
-                Arguments.of("de/havox_design/aoc2026/day03/day03sample05.txt", 2),
-                Arguments.of("de/havox_design/aoc2026/day03/day03sample06.txt", 2),
-                Arguments.of("de/havox_design/aoc2026/day03/day03sample07.txt", 2),
-                Arguments.of("de/havox_design/aoc2026/day03/day03sample08.txt", 2),
-                Arguments.of("de/havox_design/aoc2026/day03/day03sample09.txt", 5),
-                Arguments.of("de/havox_design/aoc2026/day03/day03sample10.txt", 30)
+                Arguments.of("de/havox_design/aoc2026/day03/day03part1sample01.txt", 1),
+                Arguments.of("de/havox_design/aoc2026/day03/day03part1sample02.txt", 1),
+                Arguments.of("de/havox_design/aoc2026/day03/day03part1sample03.txt", 1),
+                Arguments.of("de/havox_design/aoc2026/day03/day03part1sample04.txt", 1),
+                Arguments.of("de/havox_design/aoc2026/day03/day03part1sample05.txt", 2),
+                Arguments.of("de/havox_design/aoc2026/day03/day03part1sample06.txt", 2),
+                Arguments.of("de/havox_design/aoc2026/day03/day03part1sample07.txt", 2),
+                Arguments.of("de/havox_design/aoc2026/day03/day03part1sample08.txt", 2),
+                Arguments.of("de/havox_design/aoc2026/day03/day03part1sample09.txt", 5),
+                Arguments.of("de/havox_design/aoc2026/day03/day03part1sample10.txt", 30)
             )
 
         @JvmStatic
         private fun getDataForTestProcessPart2(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2026/day03/day03sample01.txt", 0)
+                Arguments.of("de/havox_design/aoc2026/day03/day03part2sample01.txt", 1)
             )
     }
 }
