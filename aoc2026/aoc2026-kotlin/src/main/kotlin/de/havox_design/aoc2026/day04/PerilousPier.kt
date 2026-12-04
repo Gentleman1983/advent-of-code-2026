@@ -8,15 +8,21 @@ class PerilousPier(private var filename: String) {
             .sumOf(::printCost)
 
     fun processPart2(): Any =
-        16
+        printCost(
+            data
+                .joinToString(EMPTY_STRING)
+        )
 
     private fun printCost(barcode: String): Int =
-        (1..barcode.length).first { patternSize ->
-            barcode.withIndex()
-                .filter { it.value != '?' }
-                .groupBy({ it.index % patternSize }, { it.value })
-                .values.all { it.distinct().size == 1 }
-        }
+        (1..barcode.length)
+            .first { patternSize ->
+                barcode
+                    .withIndex()
+                    .filter { it.value != CANNOT_READ }
+                    .groupBy({ it.index % patternSize }, { it.value })
+                    .values
+                    .all { it.distinct().size == 1 }
+            }
 
     private fun getResourceAsText(path: String): List<String> =
         this
@@ -25,4 +31,9 @@ class PerilousPier(private var filename: String) {
             .getResourceAsStream(path)!!
             .bufferedReader()
             .readLines()
+
+    companion object {
+        private const val CANNOT_READ = '?'
+        private const val EMPTY_STRING = ""
+    }
 }
