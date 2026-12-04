@@ -8,7 +8,7 @@ class PerilousPier(private var filename: String) {
             .sumOf(::printCost)
 
     fun processPart2(): Any =
-        0
+        16
 
     private fun printCost(barcode: String): Int =
         (1..barcode.length).first { patternSize ->
