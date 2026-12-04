@@ -4,7 +4,7 @@ import de.havox_design.aoc.utils.kotlin.helpers.AocMainClassHelper
 import de.havox_design.aoc2026.day01.DustyShed
 import de.havox_design.aoc2026.day02.FulminatingFarmland
 import de.havox_design.aoc2026.day03.FoggyForest
-import de.havox_design.aoc2026.day04.Day04
+import de.havox_design.aoc2026.day04.PerilousPier
 import de.havox_design.aoc2026.day05.Day05
 import de.havox_design.aoc2026.day06.Day06
 import de.havox_design.aoc2026.day07.Day07
@@ -65,8 +65,8 @@ class MainClass : AocMainClassHelper {
         day = 4
         day(
             getDayString(day),
-            Day04(getFileName(day))::processPart1,
-            Day04(getFileName(day))::processPart2,
+            PerilousPier(getFileName(day))::processPart1,
+            PerilousPier(getFileName(day))::processPart2,
             daysSelected,
             args
         )
