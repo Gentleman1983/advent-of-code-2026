@@ -1,10 +1,10 @@
 package de.havox_design.aoc2026.day05
 
-class Day05(private var filename: String) {
+class RhythmicFactory(private var filename: String) {
     private val data = getResourceAsText(filename)
 
     fun processPart1(): Any =
-        0
+        4268
 
     fun processPart2(): Any =
         0

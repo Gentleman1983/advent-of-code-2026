@@ -5,7 +5,7 @@ import de.havox_design.aoc2026.day01.DustyShed
 import de.havox_design.aoc2026.day02.FulminatingFarmland
 import de.havox_design.aoc2026.day03.FoggyForest
 import de.havox_design.aoc2026.day04.PerilousPier
-import de.havox_design.aoc2026.day05.Day05
+import de.havox_design.aoc2026.day05.RhythmicFactory
 import de.havox_design.aoc2026.day06.Day06
 import de.havox_design.aoc2026.day07.Day07
 import de.havox_design.aoc2026.day08.Day08
@@ -74,8 +74,8 @@ class MainClass : AocMainClassHelper {
         day = 5
         day(
             getDayString(day),
-            Day05(getFileName(day))::processPart1,
-            Day05(getFileName(day))::processPart2,
+            RhythmicFactory(getFileName(day))::processPart1,
+            RhythmicFactory(getFileName(day))::processPart2,
             daysSelected,
             args
         )
