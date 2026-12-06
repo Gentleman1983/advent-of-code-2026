@@ -10,25 +10,25 @@ class RhythmicFactoryTest {
 
     @ParameterizedTest
     @MethodSource("getDataForTestProcessPart1")
-    fun testProcessPart1(filename: String, expectedResult: Int) =
+    fun testProcessPart1(filename: String, expectedResult: Long) =
         RhythmicFactory(filename).processPart1().shouldBe(expectedResult)
 
     @ParameterizedTest
     @MethodSource("getDataForTestProcessPart2")
-    fun testProcessPart2(filename: String, expectedResult: Int) =
+    fun testProcessPart2(filename: String, expectedResult: Long) =
         RhythmicFactory(filename).processPart2().shouldBe(expectedResult)
 
     companion object {
         @JvmStatic
         private fun getDataForTestProcessPart1(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2026/day05/day05sample.txt", 4268)
+                Arguments.of("de/havox_design/aoc2026/day05/day05sample.txt", 4268L)
             )
 
         @JvmStatic
         private fun getDataForTestProcessPart2(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2026/day05/day05sample.txt", 0)
+                Arguments.of("de/havox_design/aoc2026/day05/day05sample.txt", 0L)
             )
     }
 }
