@@ -1,10 +1,18 @@
 package de.havox_design.aoc2026.day06
 
 class ObscuredAirfield(private var filename: String) {
-    private val data = getResourceAsText(filename)
+    private val data = LightingSystem
+        .parse(getResourceAsText(filename))
 
     fun processPart1(): Any =
-        6
+        data
+            .corners
+            .map { data.distancesFrom(it) }
+            .reduce { acc, pairs ->
+                acc.intersect(pairs)
+            }
+            .single()
+            .first
 
     fun processPart2(): Any =
         0
