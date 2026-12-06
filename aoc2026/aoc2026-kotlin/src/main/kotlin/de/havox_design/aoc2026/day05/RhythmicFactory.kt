@@ -14,12 +14,38 @@ class RhythmicFactory(private var filename: String) {
                             }
                     }
             }
-        val values = combinations.map(::executeSequence).toSet()
-        return values.sum()
+        val values = combinations
+            .map(::executeSequence)
+            .toSet()
+
+        return values
+            .sum()
     }
 
-    fun processPart2(): Any =
-        0L
+    fun processPart2(): Any {
+        val values = mutableSetOf<Long>(0L)
+        var oldSize: Int
+
+        do {
+            oldSize = values
+                .size
+            val newValues =
+                values
+                    .flatMap { value ->
+                        data
+                            .map { button ->
+                                Button
+                                    .executeButton(button, value)
+                            }
+                    }
+                    .filter { it <= 9999 }
+            values
+                .addAll(newValues)
+        } while (values.size != oldSize)
+
+        return values
+            .sum()
+    }
 
     fun executeSequence(buttons: List<Button>, initialValue: Long = 0): Long {
         return buttons

@@ -28,7 +28,7 @@ class RhythmicFactoryTest {
         @JvmStatic
         private fun getDataForTestProcessPart2(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2026/day05/day05sample.txt", 0L)
+                Arguments.of("de/havox_design/aoc2026/day05/day05sample.txt", 35332647L)
             )
     }
 }
