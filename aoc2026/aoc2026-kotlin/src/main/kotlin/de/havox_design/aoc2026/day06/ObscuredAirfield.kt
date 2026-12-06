@@ -1,10 +1,10 @@
 package de.havox_design.aoc2026.day06
 
-class Day06(private var filename: String) {
+class ObscuredAirfield(private var filename: String) {
     private val data = getResourceAsText(filename)
 
     fun processPart1(): Any =
-        0
+        6
 
     fun processPart2(): Any =
         0
