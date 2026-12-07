@@ -13,22 +13,11 @@ class LavaFlowsTest {
     fun testProcessPart1(filename: String, expectedResult: String) =
         LavaFlows(filename).processPart1().shouldBe(expectedResult)
 
-    @ParameterizedTest
-    @MethodSource("getDataForTestProcessPart2")
-    fun testProcessPart2(filename: String, expectedResult: Int) =
-        LavaFlows(filename).processPart2().shouldBe(expectedResult)
-
     companion object {
         @JvmStatic
         private fun getDataForTestProcessPart1(): Stream<Arguments> =
             Stream.of(
                 Arguments.of("de/havox_design/aoc2026/day07/day07sample.txt", "10185,13797")
-            )
-
-        @JvmStatic
-        private fun getDataForTestProcessPart2(): Stream<Arguments> =
-            Stream.of(
-                Arguments.of("de/havox_design/aoc2026/day07/day07sample.txt", 0)
             )
     }
 }

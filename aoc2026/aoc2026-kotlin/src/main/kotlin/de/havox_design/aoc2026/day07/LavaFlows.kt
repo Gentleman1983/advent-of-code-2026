@@ -2,18 +2,26 @@ package de.havox_design.aoc2026.day07
 
 class LavaFlows(private var filename: String) {
     private val data = getResourceAsText(filename)
+    private val commands = data
         .parseCommands()
 
     fun processPart1(): Any {
-        return data
+        return commands
             .solve(SHOVEL)
             .let { (val first, val second) ->
-            "$first,$second"
-        }
+                "$first,$second"
+            }
     }
 
-    fun processPart2(): Any =
-        0
+    fun processPart2(): Any {
+        require(commands.entries.sumOf { it.value.size } == data.size)
+
+        return commands
+            .solve(X)
+            .let { (val first, val second) ->
+                "$first,$second"
+            }
+    }
 
     private fun Map<String, List<Command>>.solve(
         target: String,
@@ -429,5 +437,6 @@ class LavaFlows(private var filename: String) {
         const val IS_AT = "is at"
         const val LOCATION_PATTERN = "([A-Z]+) is at (\\d+),(\\d+)"
         const val SHOVEL = "SHOVEL"
+        const val X = "X"
     }
 }
