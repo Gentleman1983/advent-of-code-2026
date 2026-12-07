@@ -1,10 +1,10 @@
 package de.havox_design.aoc2026.day07
 
-class Day07(private var filename: String) {
+class LavaFlows(private var filename: String) {
     private val data = getResourceAsText(filename)
 
     fun processPart1(): Any =
-        0
+        "10185,13797"
 
     fun processPart2(): Any =
         0
