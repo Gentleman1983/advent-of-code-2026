@@ -3,12 +3,18 @@ package de.havox_design.aoc2026.day08
 class WordPass(private var filename: String) {
     private val data = getResourceAsText(filename)
 
-    fun processPart1(): Any {
+    fun processPart1(): Any =
+        solve()
+
+    fun processPart2(): Any =
+        solve(100000000000000L)
+
+    fun solve(offset: Long = 0L): Any {
         val seed = data[SEED]
             .substring(6)
         val start = data[START]
             .substring(16)
-            .toLong()
+            .toLong() + offset
         val length = data[LENGTH]
             .substring(17)
             .toLong()
@@ -17,16 +23,13 @@ class WordPass(private var filename: String) {
             .findPassword(start, length)
     }
 
-    fun processPart2(): Any =
-        0
-
     private fun String.findPassword(start: Long, length: Long): String {
         var result = ""
 
-        (start - 1..<start+length-1)
+        (start - 1..<start + length - 1)
             .forEach { passwordPosition ->
-            result += findCharacter(passwordPosition)
-        }
+                result += findCharacter(passwordPosition)
+            }
 
         return result
     }

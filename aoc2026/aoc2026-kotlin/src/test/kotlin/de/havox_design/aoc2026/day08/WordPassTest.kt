@@ -15,7 +15,7 @@ class WordPassTest {
 
     @ParameterizedTest
     @MethodSource("getDataForTestProcessPart2")
-    fun testProcessPart2(filename: String, expectedResult: Int) =
+    fun testProcessPart2(filename: String, expectedResult: String) =
         WordPass(filename).processPart2().shouldBe(expectedResult)
 
     companion object {
@@ -28,7 +28,7 @@ class WordPassTest {
         @JvmStatic
         private fun getDataForTestProcessPart2(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2026/day08/day08sample.txt", 0)
+                Arguments.of("de/havox_design/aoc2026/day08/day08sample.txt", "edebcaac")
             )
     }
 }
