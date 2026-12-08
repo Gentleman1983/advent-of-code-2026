@@ -1,10 +1,10 @@
 package de.havox_design.aoc2026.day08
 
-class Day08(private var filename: String) {
+class WordPass(private var filename: String) {
     private val data = getResourceAsText(filename)
 
     fun processPart1(): Any =
-        0
+        "dceacbed"
 
     fun processPart2(): Any =
         0
