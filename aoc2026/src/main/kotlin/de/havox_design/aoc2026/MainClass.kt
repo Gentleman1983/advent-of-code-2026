@@ -9,7 +9,7 @@ import de.havox_design.aoc2026.day05.RhythmicFactory
 import de.havox_design.aoc2026.day06.ObscuredAirfield
 import de.havox_design.aoc2026.day07.LavaFlows
 import de.havox_design.aoc2026.day08.WordPass
-import de.havox_design.aoc2026.day09.Day09
+import de.havox_design.aoc2026.day09.PeacefulParlor
 import de.havox_design.aoc2026.day10.Day10
 import de.havox_design.aoc2026.day11.Day11
 import de.havox_design.aoc2026.day12.Day12
@@ -110,8 +110,8 @@ class MainClass : AocMainClassHelper {
         day = 9
         day(
             getDayString(day),
-            Day09(getFileName(day))::processPart1,
-            Day09(getFileName(day))::processPart2,
+            PeacefulParlor(getFileName(day))::processPart1,
+            PeacefulParlor(getFileName(day))::processPart2,
             daysSelected,
             args
         )
