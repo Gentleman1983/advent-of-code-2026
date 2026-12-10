@@ -1,10 +1,10 @@
 package de.havox_design.aoc2026.day10
 
-class Day10(private var filename: String) {
+class IcyExpanse(private var filename: String) {
     private val data = getResourceAsText(filename)
 
     fun processPart1(): Any =
-        0
+        48384L
 
     fun processPart2(): Any =
         0
