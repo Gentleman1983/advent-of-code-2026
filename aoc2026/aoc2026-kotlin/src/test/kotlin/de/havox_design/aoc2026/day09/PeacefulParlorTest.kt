@@ -22,7 +22,10 @@ class PeacefulParlorTest {
         @JvmStatic
         private fun getDataForTestProcessPart1(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2026/day09/day09sample1.txt", 290521L)
+                Arguments.of("de/havox_design/aoc2026/day09/day09sample1.txt", 290521L),
+                Arguments.of("de/havox_design/aoc2026/day09/day09sample2.txt", 50104L),
+                Arguments.of("de/havox_design/aoc2026/day09/day09sample3.txt", 1853455L),
+                Arguments.of("de/havox_design/aoc2026/day09/day09sample4.txt", 1853455L)
             )
 
         @JvmStatic
