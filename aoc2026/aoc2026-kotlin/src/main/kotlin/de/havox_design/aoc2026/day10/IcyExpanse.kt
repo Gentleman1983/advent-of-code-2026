@@ -14,7 +14,11 @@ class IcyExpanse(private var filename: String) {
             }
 
     fun processPart2(): Any =
-        0
+        data
+            .splitToRegions()
+            .fold(1L) { acc, strings ->
+                acc * strings.countMovesToShelterSync()
+            }
 
     private fun List<String>.splitToRegions(): List<List<String>> {
         val result = mutableListOf<MutableList<String>>()
@@ -171,6 +175,9 @@ class IcyExpanse(private var filename: String) {
             Position2d(y = 1, x = 0)
         )
     }
+
+    private fun List<String>.countMovesToShelterSync(): Long =
+        findShelter(findRobots())
 
     private fun getResourceAsText(path: String): List<String> =
         this
