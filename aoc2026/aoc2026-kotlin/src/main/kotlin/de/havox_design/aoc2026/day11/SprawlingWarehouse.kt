@@ -4,10 +4,19 @@ class SprawlingWarehouse(private var filename: String) {
     private val data = getResourceAsText(filename)
 
     fun processPart1(): Any =
-        3545
+        data
+            .map { line ->
+                Rule.fromString(line)
+            }.computeFor(ITEM_NUMBER)
 
     fun processPart2(): Any =
         0
+
+    private fun List<Rule>.computeFor(start: Long): Long {
+        return fold(start) { acc, rule ->
+            rule.execute(acc)
+        }
+    }
 
     private fun getResourceAsText(path: String): List<String> =
         this
@@ -16,4 +25,8 @@ class SprawlingWarehouse(private var filename: String) {
             .getResourceAsStream(path)!!
             .bufferedReader()
             .readLines()
+
+    companion object {
+        const val ITEM_NUMBER = 2026L
+    }
 }

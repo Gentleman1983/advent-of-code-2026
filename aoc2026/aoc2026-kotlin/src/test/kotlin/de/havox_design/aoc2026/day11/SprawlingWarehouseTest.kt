@@ -10,7 +10,7 @@ class SprawlingWarehouseTest {
 
     @ParameterizedTest
     @MethodSource("getDataForTestProcessPart1")
-    fun testProcessPart1(filename: String, expectedResult: Int) =
+    fun testProcessPart1(filename: String, expectedResult: Long) =
         SprawlingWarehouse(filename).processPart1().shouldBe(expectedResult)
 
     @ParameterizedTest
@@ -22,7 +22,7 @@ class SprawlingWarehouseTest {
         @JvmStatic
         private fun getDataForTestProcessPart1(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2026/day11/day11sample.txt", 3545)
+                Arguments.of("de/havox_design/aoc2026/day11/day11sample.txt", 3545L)
             )
 
         @JvmStatic
