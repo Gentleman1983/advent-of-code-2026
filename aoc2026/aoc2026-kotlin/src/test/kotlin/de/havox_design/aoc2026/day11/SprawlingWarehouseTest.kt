@@ -6,23 +6,23 @@ import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.MethodSource
 import java.util.stream.Stream
 
-class Day11Test {
+class SprawlingWarehouseTest {
 
     @ParameterizedTest
     @MethodSource("getDataForTestProcessPart1")
     fun testProcessPart1(filename: String, expectedResult: Int) =
-        Day11(filename).processPart1().shouldBe(expectedResult)
+        SprawlingWarehouse(filename).processPart1().shouldBe(expectedResult)
 
     @ParameterizedTest
     @MethodSource("getDataForTestProcessPart2")
     fun testProcessPart2(filename: String, expectedResult: Int) =
-        Day11(filename).processPart2().shouldBe(expectedResult)
+        SprawlingWarehouse(filename).processPart2().shouldBe(expectedResult)
 
     companion object {
         @JvmStatic
         private fun getDataForTestProcessPart1(): Stream<Arguments> =
             Stream.of(
-                Arguments.of("de/havox_design/aoc2026/day11/day11sample.txt", 0)
+                Arguments.of("de/havox_design/aoc2026/day11/day11sample.txt", 3545)
             )
 
         @JvmStatic

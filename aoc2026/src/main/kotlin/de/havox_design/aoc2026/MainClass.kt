@@ -11,7 +11,7 @@ import de.havox_design.aoc2026.day07.LavaFlows
 import de.havox_design.aoc2026.day08.WordPass
 import de.havox_design.aoc2026.day09.PeacefulParlor
 import de.havox_design.aoc2026.day10.IcyExpanse
-import de.havox_design.aoc2026.day11.Day11
+import de.havox_design.aoc2026.day11.SprawlingWarehouse
 import de.havox_design.aoc2026.day12.Day12
 import de.havox_design.aoc2026.day13.Day13
 import de.havox_design.aoc2026.day14.Day14
@@ -128,8 +128,8 @@ class MainClass : AocMainClassHelper {
         day = 11
         day(
             getDayString(day),
-            Day11(getFileName(day))::processPart1,
-            Day11(getFileName(day))::processPart2,
+            SprawlingWarehouse(getFileName(day))::processPart1,
+            SprawlingWarehouse(getFileName(day))::processPart2,
             daysSelected,
             args
         )

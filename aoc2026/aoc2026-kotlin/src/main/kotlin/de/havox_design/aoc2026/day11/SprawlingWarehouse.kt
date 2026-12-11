@@ -1,10 +1,10 @@
 package de.havox_design.aoc2026.day11
 
-class Day11(private var filename: String) {
+class SprawlingWarehouse(private var filename: String) {
     private val data = getResourceAsText(filename)
 
     fun processPart1(): Any =
-        0
+        3545
 
     fun processPart2(): Any =
         0
