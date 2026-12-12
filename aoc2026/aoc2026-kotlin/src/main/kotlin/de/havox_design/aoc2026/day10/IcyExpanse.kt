@@ -1,6 +1,7 @@
 package de.havox_design.aoc2026.day10
 
 import de.havox_design.aoc.utils.kotlin.model.positions.position_2d.Position2d
+import de.havox_design.aoc.utils.kotlin.model.positions.position_2d.move
 import java.util.PriorityQueue
 
 class IcyExpanse(private var filename: String) {
@@ -56,7 +57,7 @@ class IcyExpanse(private var filename: String) {
                 .forEachIndexed { col, ch ->
                     if (ch == item) {
                         result
-                            .add(Position2d(y = row, x = col))
+                            .add(Position2d(col, row))
                     }
                 }
         }
@@ -164,15 +165,12 @@ class IcyExpanse(private var filename: String) {
         return result
     }
 
-    private fun Position2d<Int>.move(offset: Position2d<Int>) =
-        Position2d(y = y + offset.y, x = x + offset.x)
-
     private fun nextMoves(): List<Position2d<Int>> {
         return listOf(
-            Position2d(y = 0, x = 1),
-            Position2d(y = 0, x = -1),
-            Position2d(y = -1, x = 0),
-            Position2d(y = 1, x = 0)
+            Position2d(1, 0),
+            Position2d(-1, 0),
+            Position2d(0, -1),
+            Position2d(0, 1)
         )
     }
 
@@ -188,7 +186,6 @@ class IcyExpanse(private var filename: String) {
             .readLines()
 
     companion object {
-        private const val CRYSTAL = '#'
         private const val PATH = '.'
         private const val ROBOT = '@'
         private const val SHELTER = 'S'
