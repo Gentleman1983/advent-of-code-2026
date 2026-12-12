@@ -2,6 +2,7 @@ package de.havox_design.aoc2026.day12
 
 import de.havox_design.aoc.utils.kotlin.model.coordinates.coordinate.Coordinate
 import de.havox_design.aoc.utils.kotlin.model.coordinates.coordinate.getRange
+import de.havox_design.aoc.utils.kotlin.model.coordinates.coordinate.toCoordinateMap
 import de.havox_design.aoc.utils.kotlin.model.coordinates.four_directions.FourDirectionsFlipped
 import de.havox_design.aoc.utils.kotlin.model.coordinates.four_directions.FourDirectionsFlipped.DOWN
 import de.havox_design.aoc.utils.kotlin.model.coordinates.four_directions.FourDirectionsFlipped.LEFT
@@ -221,19 +222,6 @@ class UnfathomableWorkshop(private var filename: String) {
 
         return result
     }
-
-    fun Sequence<String>.toCoordinateMap() =
-        toSpecializedCoordinateMap { char -> char }
-
-    fun <T> Sequence<String>.toSpecializedCoordinateMap(converter: (Char) -> T): Map<Coordinate, T> =
-        this
-            .flatMapIndexed { y, line ->
-                line
-                    .mapIndexed { x, char ->
-                        Coordinate(x, y) to converter(char)
-                    }
-            }
-            .toMap()
 
     private fun getResourceAsText(path: String): List<String> =
         this
