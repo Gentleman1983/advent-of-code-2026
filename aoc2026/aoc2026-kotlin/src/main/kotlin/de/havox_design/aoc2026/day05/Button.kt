@@ -31,8 +31,15 @@ data class Button(val operator: Operator, val a: Int? = null, val b: Int? = null
                 Operator.APPEND -> value * 10 + button.a!!
                 Operator.MULTIPLY -> value * button.a!!
                 Operator.DIVIDE -> value / button.a!!
-                Operator.REPLACE -> value.toString().replace(button.a!!.toString(), button.b!!.toString()).toLong()
-                Operator.OCT -> value.toString(8).toLong()
+                Operator.REPLACE -> value
+                    .toString()
+                    .replace(button.a!!.toString(), button.b!!.toString())
+                    .toLong()
+
+                Operator.OCT -> value
+                    .toString(8)
+                    .toLong()
+
                 Operator.BKSP -> value / 10
                 Operator.NOP -> value
             }

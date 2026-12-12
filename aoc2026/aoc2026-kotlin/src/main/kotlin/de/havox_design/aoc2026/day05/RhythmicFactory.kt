@@ -1,7 +1,8 @@
 package de.havox_design.aoc2026.day05
 
 class RhythmicFactory(private var filename: String) {
-    private val data = Button.parseButtons(getResourceAsText(filename))
+    private val data = Button
+        .parseButtons(getResourceAsText(filename))
 
     fun processPart1(): Any {
         val combinations = data
