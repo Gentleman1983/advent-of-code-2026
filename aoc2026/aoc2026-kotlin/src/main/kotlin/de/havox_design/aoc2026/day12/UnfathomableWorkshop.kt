@@ -57,7 +57,7 @@ class UnfathomableWorkshop(private var filename: String) {
     }
 
     fun processPart2(): Any =
-        0
+        "Merry X-Mas!"
 
     private fun sideCell(side: FourDirectionsFlipped, index: Int, width: Int) = when (side) {
         UP -> Coordinate(index, 0)
