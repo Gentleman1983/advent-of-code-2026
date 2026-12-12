@@ -7,7 +7,7 @@ class FulminatingFarmland(private var filename: String) {
 
     fun processPart1(): Any =
         data
-            .fold(0 to 0) { (position, distance), char ->
+            .fold(0 to 0) { [position, distance], char ->
                 val step = order
                     .drop(position + 1)
                     .indexOf(char) + 1
@@ -57,7 +57,8 @@ class FulminatingFarmland(private var filename: String) {
                 use(bestColor, bestCount)
             }
 
-            val next = (5 downTo 1).firstOrNull { has(nextColors[it - 1]) } ?: break
+            val next = (5 downTo 1)
+                .firstOrNull { has(nextColors[it - 1]) } ?: break
 
             use(nextColors[next - 1])
             current = (current + next) % 6
