@@ -53,19 +53,6 @@ class PeacefulParlor(private var filename: String) {
             }
             .toMap()
 
-    private fun <V> Map<Coordinate, V>.yRange() =
-        keys.minByOrNull { it.y }!!.y to keys.maxByOrNull { it.y }!!.y
-
-    private fun <V> Map<Coordinate, V>.xRange() =
-        keys.minByOrNull { it.x }!!.x to keys.maxByOrNull { it.x }!!.x
-
-    private fun <V> Map<Coordinate, V>.getRange(): CoordinateRange {
-        val [xStart, xEnd] = xRange()
-        val [yStart, yEnd] = yRange()
-
-        return CoordinateRange(xStart, yStart, xEnd, yEnd)
-    }
-
     private fun fillInBlanks(map: MutableMap<Coordinate, Char>): Map<Coordinate, Char>? {
         val current = HashMap(map)
             .withDefault { OBSTRUCTION }
@@ -439,4 +426,17 @@ class PeacefulParlor(private var filename: String) {
         private const val SEVEN_TRACE = '7'
         private const val VERTICAL_TRACE = '|'
     }
+}
+
+private fun <V> Map<Coordinate, V>.yRange() =
+    keys.minByOrNull { it.y }!!.y to keys.maxByOrNull { it.y }!!.y
+
+private fun <V> Map<Coordinate, V>.xRange() =
+    keys.minByOrNull { it.x }!!.x to keys.maxByOrNull { it.x }!!.x
+
+fun <V> Map<Coordinate, V>.getRange(): CoordinateRange {
+    val [xStart, xEnd] = xRange()
+    val [yStart, yEnd] = yRange()
+
+    return CoordinateRange(xStart, yStart, xEnd, yEnd)
 }
