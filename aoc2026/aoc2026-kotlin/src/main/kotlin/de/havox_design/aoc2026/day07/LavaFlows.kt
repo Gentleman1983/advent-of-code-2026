@@ -28,20 +28,30 @@ class LavaFlows(private var filename: String) {
         cache: MutableMap<String, Pair<Int, Int>> = mutableMapOf()
     ): Pair<Int, Int> {
         val queue = ArrayDeque<Pair<String, Command>>()
-        queue.addAll(this.entries.flatMap { (key, value) -> value.map { (key to it) } }
+
+        queue
+            .addAll(this.entries.flatMap { (key, value) -> value.map { (key to it) } }
             .flatMap { it.createAllResolutions() })
 
         var loopDetection: Pair<String, Command>? = null
 
         while (queue.isNotEmpty()) {
             val [item, command] = queue.removeFirst()
-            if (loopDetection == item to command) break
-            if (loopDetection == null) loopDetection = item to command
+
+            if (loopDetection == item to command) {
+                break
+            }
+
+            if (loopDetection == null) {
+                loopDetection = item to command
+            }
 
             when (command) {
                 is Command.Location -> {
                     val newValue = command.x to command.y
-                    cache.printMismatch(item, newValue)
+
+                    cache
+                        .printMismatch(item, newValue)
                     cache[item] = newValue
                     loopDetection = null
                 }
@@ -52,42 +62,54 @@ class LavaFlows(private var filename: String) {
                         (val first1 = first, val second1 = second) = cache[command.b]!!
                         val newValue =
                             (first + ((first1 - first) / 2)) to second + ((second1 - second) / 2)
-                        cache.printMismatch(item, newValue)
+
+                        cache
+                            .printMismatch(item, newValue)
                         cache[item] = newValue
                         loopDetection = null
                     } else {
-                        queue.add(item to command)
+                        queue
+                            .add(item to command)
                     }
                 }
 
                 is Command.Distance -> {
                     // lookup and add to cache
                     val cacheTarget = cache[command.target]
+
                     if (cacheTarget != null) {
                         val newValue = cacheTarget.first + command.xOffset to cacheTarget.second + command.yOffset
-                        cache.printMismatch(item, newValue)
+
+                        cache
+                            .printMismatch(item, newValue)
                         cache[item] = newValue
                         loopDetection = null
                     } else {
-                        queue.add(item to command)
+                        queue
+                            .add(item to command)
                     }
                 }
 
                 is Command.Mirror -> {
                     val cacheA = cache[command.a]
                     val cacheB = cache[command.b]
+
                     if (cacheA != null && cacheB != null) {
                         if (item in cache) {
                             loopDetection = null
                             continue
                         }
+
                         val newValue =
                             cacheB.first + (cacheB.first - cacheA.first) to cacheB.second + (cacheB.second - cacheA.second)
-                        cache.printMismatch(item, newValue)
+
+                        cache
+                            .printMismatch(item, newValue)
                         cache[item] = newValue
                         loopDetection = null
                     } else {
-                        queue.add(item to command)
+                        queue
+                            .add(item to command)
                     }
                 }
             }
@@ -96,7 +118,9 @@ class LavaFlows(private var filename: String) {
         return cache[target]
             ?: if (cache.size > 30) {
                 solveForUnknown(target, cache)
-            } else 0 to 0
+            } else {
+                0 to 0
+            }
     }
 
     private fun Map<String, List<Command>>.solveForUnknown(
@@ -104,6 +128,7 @@ class LavaFlows(private var filename: String) {
         cache: MutableMap<String, Pair<Int, Int>>
     ): Pair<Int, Int> {
         val fullMap = mutableMapOf<String, MutableList<Pair<String, Command>>>()
+
         entries
             .forEach { [key, commands] ->
                 commands
@@ -256,7 +281,9 @@ class LavaFlows(private var filename: String) {
 
         var pivotRow = 0
         val freeVariables = mutableListOf<Int>()
-        columnIndex.forEach { [_, index] ->
+
+        columnIndex
+            .forEach { [_, index] ->
             val nonZeroRow = (pivotRow..(rows.lastIndex))
                 .firstOrNull {
                     rows[it].coefficients[index] != 0L
@@ -302,11 +329,13 @@ class LavaFlows(private var filename: String) {
             .first {
                 it.coefficients[xColumnIndex] != 0L
             }
+
         require(coefficients.count { lng -> lng != 0L } == 1)
 
         val coefficient = coefficients[xColumnIndex]
 
-        return ((x1 / coefficient).toInt() to (y1 / coefficient).toInt()).takeIf { [x, y] ->
+        return ((x1 / coefficient).toInt() to (y1 / coefficient).toInt())
+            .takeIf { [x, y] ->
             x * coefficient == x1 && y * coefficient == y1
         } ?: error("Off by a bit")
     }
@@ -315,11 +344,14 @@ class LavaFlows(private var filename: String) {
         require(isNotEmpty()) { "List must not be empty" }
 
         var result = this[0]
+
         for (i in 1..lastIndex) {
             var num1 = result
             var num2 = this[i]
+
             while (num2 != 0L) {
                 val temp = num2
+
                 num2 = num1 % num2
                 num1 = temp
             }
@@ -331,6 +363,7 @@ class LavaFlows(private var filename: String) {
 
     private fun Pair<String, Command>.createAllResolutions(): List<Pair<String, Command>> {
         val [item, command] = this
+
         return when (command) {
             is Command.Location -> {
                 listOf(this)
