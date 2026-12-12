@@ -45,6 +45,7 @@ fun EliminationRow.multiplyPivot(pivot: EliminationRow, column: Int) {
     val p = pivot
         .coefficients[column]
     val f = coefficients[column]
+
     if (f != 0L) {
         coefficients
             .forEachIndexed { index, lng ->
