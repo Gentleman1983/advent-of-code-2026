@@ -1,14 +1,21 @@
 # Day 7: Lava Flows
-The Elves bring the train to a stop at the base of a large volcano. An entire barrel of **quantum uncertainty** has been buried here under the ash and volcanic rock for security reasons.
+The Elves bring the train to a stop at the base of a large volcano. An entire barrel of **quantum uncertainty** has been 
+buried here under the ash and volcanic rock for security reasons.
 
-For additional security reasons (and definitely not just because the Elf responsible for bringing the shovel forgot to bring the shovel), the Elves didn't bring the shovel.
+For additional security reasons (and definitely not just because the Elf responsible for bringing the shovel forgot to 
+bring the shovel), the Elves didn't bring the shovel.
 
-Fortunately, there is an emergency backup shovel nearby, which can be found by following the very convenient emergency backup shovel **location instructions** (your puzzle input) that one of the Elves keeps taped to the inside of his hat at all times.
+Fortunately, there is an emergency backup shovel nearby, which can be found by following the very convenient emergency 
+backup shovel **location instructions** (your puzzle input) that one of the Elves keeps taped to the inside of his hat 
+at all times.
 
-The location instructions describe a set of 2D **locations**, each named by a unique sequence of capital letters. The locations are described in the following ways:
+The location instructions describe a set of 2D **locations**, each named by a unique sequence of capital letters. The 
+locations are described in the following ways:
 * **`X is at 123,456`** means that location `X` is at coordinates `123,456`.
-* **`Y is -2,+8 from X`** means that location `Y`'s coordinates can be found by starting at location `X` and then going `-2,+8` from there. (So, if `X` were at `123,456`, then `Y` would be at `121,464`.)
-* **`Z is between X and Y`** means that location `Z` is **exactly halfway between** locations `X` and `Y`. (So, if `X` were at `123,456` and `Y` were at `121,464`, then `Z` would be at `122,460`.)
+* **`Y is -2,+8 from X`** means that location `Y`'s coordinates can be found by starting at location `X` and then going 
+* `-2,+8` from there. (So, if `X` were at `123,456`, then `Y` would be at `121,464`.)
+* **`Z is between X and Y`** means that location `Z` is **exactly halfway between** locations `X` and `Y`. (So, if `X` 
+* were at `123,456` and `Y` were at `121,464`, then `Z` would be at `122,460`.)
 
 For example:
 ```
@@ -32,12 +39,15 @@ You can find the `SHOVEL` by following the instructions as necessary:
 
 So, in this example, the `SHOVEL` is at **`10185,13797`**.
 
-As he hands you the document from the inside of his hat, the Elf warns you to be careful; there are a lot of extra unrelated instructions in there for non-shovel things. **What are the coordinates of the `SHOVEL`?**
+As he hands you the document from the inside of his hat, the Elf warns you to be careful; there are a lot of extra 
+unrelated instructions in there for non-shovel things. **What are the coordinates of the `SHOVEL`?**
 
 ## Part Two
-The Elves excitedly locate the shovel under a pile of excellent [metamorphic rocks](https://en.wikipedia.org/wiki/Metamorphic_rock)! Unfortunately, there's another problem.
+The Elves excitedly locate the shovel under a pile of excellent [metamorphic rocks](https://en.wikipedia.org/wiki/Metamorphic_rock)! Unfortunately, there's another 
+problem.
 
-As an even further layer of security, the Elves **also** don't actually know where the barrel of quantum uncertainty was buried.
+As an even further layer of security, the Elves **also** don't actually know where the barrel of quantum uncertainty was 
+buried.
 
 Fortunately, the Elf who gave you the instructions remembers one important detail: they buried it under a giant `X`.
 
