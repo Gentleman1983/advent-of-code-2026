@@ -1,6 +1,15 @@
 package de.havox_design.aoc2026.day09
 
+import de.havox_design.aoc.utils.kotlin.model.collections.disjoint_union_set.DisjointUnionSet
+import de.havox_design.aoc.utils.kotlin.model.collections.grid.Grid
+import de.havox_design.aoc.utils.kotlin.model.collections.grid.toGrid
 import de.havox_design.aoc.utils.kotlin.model.coordinates.coordinate.Coordinate
+import de.havox_design.aoc.utils.kotlin.model.coordinates.coordinate.getRange
+import de.havox_design.aoc.utils.kotlin.model.coordinates.coordinate.toCoordinateMap
+import de.havox_design.aoc.utils.kotlin.model.coordinates.coordinate.xRange
+import de.havox_design.aoc.utils.kotlin.model.coordinates.coordinate.yRange
+import de.havox_design.aoc.utils.kotlin.model.coordinates.eight_directions.EightDirections
+import de.havox_design.aoc.utils.kotlin.model.coordinates.eight_directions.plus
 import de.havox_design.aoc.utils.kotlin.model.coordinates.four_directions.FourDirectionsFlipped
 import de.havox_design.aoc.utils.kotlin.model.coordinates.four_directions.FourDirectionsFlipped.DOWN
 import de.havox_design.aoc.utils.kotlin.model.coordinates.four_directions.FourDirectionsFlipped.LEFT
@@ -13,12 +22,12 @@ class PeacefulParlor(private var filename: String) {
     private val grid = data
         .toGrid()
     private val connections = mapOf(
-        VERTICAL_TRACE to setOf(Direction.UP, Direction.DOWN),
-        HORIZONTAL_TRACE to setOf(Direction.LEFT, Direction.RIGHT),
-        F_TRACE to setOf(Direction.DOWN, Direction.RIGHT),
-        SEVEN_TRACE to setOf(Direction.DOWN, Direction.LEFT),
-        L_TRACE to setOf(Direction.UP, Direction.RIGHT),
-        J_TRACE to setOf(Direction.UP, Direction.LEFT),
+        VERTICAL_TRACE to setOf(EightDirections.UP, EightDirections.DOWN),
+        HORIZONTAL_TRACE to setOf(EightDirections.LEFT, EightDirections.RIGHT),
+        F_TRACE to setOf(EightDirections.DOWN, EightDirections.RIGHT),
+        SEVEN_TRACE to setOf(EightDirections.DOWN, EightDirections.LEFT),
+        L_TRACE to setOf(EightDirections.UP, EightDirections.RIGHT),
+        J_TRACE to setOf(EightDirections.UP, EightDirections.LEFT),
     )
     private val costs = mapOf(
         VERTICAL_TRACE to 2L,
@@ -39,19 +48,6 @@ class PeacefulParlor(private var filename: String) {
         return map
             .calculateCost()
     }
-
-    private fun List<String>.toCoordinateMap() =
-        toSpecializedCoordinateMap { char -> char }
-
-    fun <T> List<String>.toSpecializedCoordinateMap(converter: (Char) -> T): Map<Coordinate, T> =
-        this
-            .flatMapIndexed { y, line ->
-                line
-                    .mapIndexed { x, char ->
-                        Coordinate(x, y) to converter(char)
-                    }
-            }
-            .toMap()
 
     private fun fillInBlanks(map: MutableMap<Coordinate, Char>): Map<Coordinate, Char>? {
         val current = HashMap(map)
@@ -370,7 +366,7 @@ class PeacefulParlor(private var filename: String) {
             }
             .toMutableMap()
 
-    private fun propPossibilities(possible: MutableMap<Position2d<Int>, MutableSet<Set<Direction>>>) {
+    private fun propPossibilities(possible: MutableMap<Position2d<Int>, MutableSet<Set<EightDirections>>>) {
         var changed = true
 
         while (changed) {
@@ -378,7 +374,7 @@ class PeacefulParlor(private var filename: String) {
 
             possible
                 .forEach { [point, options] ->
-                    Direction
+                    EightDirections
                         .sides
                         .forEach { dir ->
                             val neighborOptions = possible[point + dir] ?: setOf(emptySet())
@@ -426,17 +422,4 @@ class PeacefulParlor(private var filename: String) {
         private const val SEVEN_TRACE = '7'
         private const val VERTICAL_TRACE = '|'
     }
-}
-
-private fun <V> Map<Coordinate, V>.yRange() =
-    keys.minByOrNull { it.y }!!.y to keys.maxByOrNull { it.y }!!.y
-
-private fun <V> Map<Coordinate, V>.xRange() =
-    keys.minByOrNull { it.x }!!.x to keys.maxByOrNull { it.x }!!.x
-
-fun <V> Map<Coordinate, V>.getRange(): CoordinateRange {
-    val [xStart, xEnd] = xRange()
-    val [yStart, yEnd] = yRange()
-
-    return CoordinateRange(xStart, yStart, xEnd, yEnd)
 }

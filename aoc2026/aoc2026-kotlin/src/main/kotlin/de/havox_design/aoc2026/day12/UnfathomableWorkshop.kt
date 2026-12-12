@@ -1,12 +1,12 @@
 package de.havox_design.aoc2026.day12
 
 import de.havox_design.aoc.utils.kotlin.model.coordinates.coordinate.Coordinate
+import de.havox_design.aoc.utils.kotlin.model.coordinates.coordinate.getRange
 import de.havox_design.aoc.utils.kotlin.model.coordinates.four_directions.FourDirectionsFlipped
 import de.havox_design.aoc.utils.kotlin.model.coordinates.four_directions.FourDirectionsFlipped.DOWN
 import de.havox_design.aoc.utils.kotlin.model.coordinates.four_directions.FourDirectionsFlipped.LEFT
 import de.havox_design.aoc.utils.kotlin.model.coordinates.four_directions.FourDirectionsFlipped.RIGHT
 import de.havox_design.aoc.utils.kotlin.model.coordinates.four_directions.FourDirectionsFlipped.UP
-import de.havox_design.aoc2026.day09.getRange
 import java.util.PriorityQueue
 
 class UnfathomableWorkshop(private var filename: String) {
